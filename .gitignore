@@ -1,3 +1,6 @@
 .DS_Store
 art/BlackMarble*.jpg
 art/orbit
+
+art/masters/
+node_modules/

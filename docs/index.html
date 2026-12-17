@@ -7,7 +7,7 @@
     <title>Abdullah Hamadeh | AI Engineering at MBZUAI</title>
     <meta
       name="description"
-      content="Abdullah Hamadeh, an AI engineering undergraduate in Abu Dhabi. Explore my work in machine learning, data engineering and software, including EventFlow and Family Compass."
+      content="Abdullah Hamadeh, an AI engineering undergraduate in Abu Dhabi. Explore my work in machine learning, data engineering and software, including EDA Smart Classroom and Family Compass."
     />
     <link rel="canonical" href="https://abdullahshamadeh.github.io/" />
     <meta property="og:type" content="website" />
@@ -16,14 +16,17 @@
       property="og:description"
       content="Personal projects, research and working demos from Abu Dhabi."
     />
-    <meta property="og:image" content="https://abdullahshamadeh.github.io/images/preview.jpg" />
+    <meta
+      property="og:image"
+      content="https://abdullahshamadeh.github.io/images/abu-dhabi-preview.jpg"
+    />
     <meta
       property="og:image:alt"
       content="Abdullah Hamadeh, AI engineering at MBZUAI. A rendered view of Abu Dhabi from orbit."
     />
     <meta property="og:url" content="https://abdullahshamadeh.github.io/" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="images/mark.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
@@ -90,16 +93,22 @@
     <main id="main">
       <section class="hero" aria-labelledby="name">
         <div class="sky">
-          <picture>
-            <source media="(max-width: 740px)" srcset="images/gulf-small.webp" />
-            <img
-              src="images/gulf.webp"
-              width="3360"
-              height="1800"
+          <picture
+            ><img
+              src="images/gulf-2520.webp"
+              srcset="
+                images/gulf-1260.webp 1260w,
+                images/gulf-1680.webp 1680w,
+                images/gulf-2520.webp 2520w,
+                images/gulf-3360.webp 3360w,
+                images/gulf-5040.webp 5040w
+              "
+              sizes="(max-width: 740px) min(172vw, 970px), (max-width: 1040px) 112vw, (max-width: 1200px) max(100vw, 1100px), min(100vw, 1800px)"
+              width="2520"
+              height="1350"
               fetchpriority="high"
-              alt="A blue sunrise above the Gulf, with the lights of Abu Dhabi on the coast."
-            />
-          </picture>
+              alt="Sunrise over the Gulf and the city lights of Abu Dhabi."
+          /></picture>
           <div class="stars" aria-hidden="true"></div>
           <div class="pin">
             <span class="dot"></span>
@@ -110,8 +119,8 @@
         <div class="wrap intro">
           <h1 id="name">Abdullah<br />Hamadeh<span>.</span></h1>
           <p>
-            I study artificial intelligence at <a href="https://mbzuai.ac.ae/">MBZUAI</a> in Abu Dhabi, with
-            a focus on machine learning and data engineering.
+            I study artificial intelligence at <a href="https://mbzuai.ac.ae/">MBZUAI</a> in Abu Dhabi,
+            with a focus on machine learning and data engineering.
           </p>
           <div class="actions">
             <a class="button" href="#projects"
@@ -138,6 +147,44 @@
             >Project notes on GitHub <svg aria-hidden="true"><use href="#ne" /></svg
           ></a>
         </div>
+        <article id="classroom" class="featured-lesson">
+          <div>
+            <div class="byline">Startup concept <i></i> Team lead</div>
+            <h3>EDA Smart Classroom</h3>
+            <p>
+              It’s easy to miss a step in a lecture and hesitate to interrupt. I led a team exploring how
+              AI could help teachers decide when to pause and give students a private way to catch up. We
+              demonstrated EDA with a simulated calculus class.
+            </p>
+            <div class="links">
+              <a href="eda.html"
+                >Explore the lesson <svg aria-hidden="true"><use href="#ne" /></svg
+              ></a>
+              <a
+                href="https://github.com/AbdullahSHamadeh/ai-engineering-portfolio/blob/main/projects/research-and-leadership.md#eda-smart-classroom"
+                >Project notes <svg aria-hidden="true"><use href="#ne" /></svg
+              ></a>
+            </div>
+          </div>
+          <a
+            href="eda.html#lesson"
+            class="lesson-cover"
+            aria-label="Explore a simulated 45-minute class with EDA"
+          >
+            <div class="cover-title">Simulated lesson <span>45 min</span></div>
+            <div class="cover-caption">Students marked on task, out of 10</div>
+            <img
+              width="540"
+              height="134"
+              src="images/lesson.svg"
+              alt="Minute-by-minute counts for three calculus topics."
+              loading="lazy"
+            />
+            <div class="cover-labels">
+              <span>Limits</span><span>Derivatives</span><span>Proofs</span>
+            </div>
+          </a>
+        </article>
         <div class="features">
           <article id="family">
             <a
@@ -191,8 +238,8 @@
             <h3>EventFlow</h3>
             <p>
               Our team simulated what might happen next on a factory floor. I presented how we compared
-              sequences of 20 events across 1,300 machines and why getting the order right matters as much
-              as matching the counts.
+              sequences of 20 events across 1,300 machines and why getting the order right matters as
+              much as matching the counts.
             </p>
             <div class="links">
               <a href="eventflow.html"
@@ -236,8 +283,8 @@
             <div>
               <p>
                 Our team, The Lions, used 35,000 synthetic loan applications to predict credit risk and
-                interest rates. I presented our approach to building features and explained how we handled
-                the five risk tiers. We finished third on the final leaderboard in our class.
+                interest rates. I presented our approach to building features and explained how we
+                handled the five risk tiers. We finished third on the final leaderboard in our class.
               </p>
               <a
                 class="text-link"
@@ -251,8 +298,8 @@
             <div>
               <p>
                 As product manager, I coordinated three sprints and designed the student interface. I
-                combined listings from Arbeitnow, Remote OK and Jobicy in a single search and built part of
-                the interview workflow.
+                combined listings from Arbeitnow, Remote OK and Jobicy in a single search and built part
+                of the interview workflow.
               </p>
               <a
                 class="text-link"
@@ -265,9 +312,9 @@
             <summary><span>Receipt Reader</span><span>Python · Data validation</span></summary>
             <div>
               <p>
-                I built a command-line tool that reads a receipt image and extracts the date, vendor, amount
-                and category. A missing digit can change the total by a lot. Try the parser on these
-                fictional examples.
+                I built a command-line tool that reads a receipt image and extracts the date, vendor,
+                amount and category. A missing digit can change the total by a lot. Try the parser on
+                these fictional examples.
               </p>
               <figure class="receipt-demo">
                 <section class="paper-slip" aria-label="Fictional receipt">
@@ -301,9 +348,9 @@
             <summary><span>Abu Dhabi from orbit</span><span>C++ graphics</span></summary>
             <div>
               <p>
-                The sky on this site starts with a map of real city lights. The renderer projects them onto
-                a sphere and adds the glow of the sun at the horizon. Move the divider to see where the map
-                ends and the illustration begins.
+                The sky on this site starts with a map of real city lights. The renderer projects them
+                onto a sphere and adds the glow of the sun at the horizon. Move the divider to see where
+                the map ends and the illustration begins.
               </p>
               <a class="text-link" href="sky.html"
                 >Compare the two views <svg aria-hidden="true"><use href="#ne" /></svg
@@ -341,21 +388,6 @@
               ></a>
             </div>
           </details>
-          <details id="classroom">
-            <summary><span>EDA Smart Classroom</span><span>Entrepreneurship</span></summary>
-            <div>
-              <p>
-                I led our team’s demonstration of a classroom dashboard. We simulated a 45-minute lesson to
-                show how a teacher could spot a drop in engagement. I also worked on pricing and market
-                sizing for schools in the Gulf.
-              </p>
-              <a
-                class="text-link"
-                href="https://github.com/AbdullahSHamadeh/ai-engineering-portfolio/blob/main/projects/research-and-leadership.md#eda-smart-classroom"
-                >Project overview <svg aria-hidden="true"><use href="#ne" /></svg
-              ></a>
-            </div>
-          </details>
         </div>
       </section>
       <section class="wrap split" id="research" aria-labelledby="research-title">
@@ -373,9 +405,9 @@
               ></a>
             </h3>
             <p>
-              A company records a sale in December and delivers the goods in January. I used this example to
-              examine which checks an AI agent could perform and what a junior auditor would still need to
-              verify.
+              A company records a sale in December and delivers the goods in January. I used this example
+              to examine which checks an AI agent could perform and what a junior auditor would still
+              need to verify.
             </p>
           </article>
           <article>
@@ -387,8 +419,8 @@
               ></a>
             </h3>
             <p>
-              I looked at how the timing of feedback and changes in difficulty affect concentration during
-              study. My poster applied those ideas to practice quizzes.
+              I looked at how the timing of feedback and changes in difficulty affect concentration
+              during study. My poster applied those ideas to practice quizzes.
             </p>
           </article>
         </div>
@@ -400,13 +432,12 @@
         </div>
         <div class="story">
           <p>
-            I’m Abdullah, an undergraduate on the engineering track at Mohamed bin Zayed University of
-            Artificial Intelligence. I expect to graduate in 2029.
+            I’m studying AI engineering at Mohamed bin Zayed University of Artificial Intelligence. I
+            expect to graduate in 2029.
           </p>
           <p>
-            I’m interested in the decisions behind the data. In a booking forecast, that might mean deciding
-            when we have enough evidence to call a room unbooked. In a family app, it means asking what
-            information someone actually chose to share.
+            I’d like to start an AI company one day. For now, I’m learning how to lead a team and
+            figure out which problems people actually want AI to solve.
           </p>
           <p>
             In 2025, I

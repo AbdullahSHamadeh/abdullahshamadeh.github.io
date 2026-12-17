@@ -43,3 +43,11 @@ December 2026. First personal edition. The original engineering repository keeps
 - The sky is static by default when the system requests reduced motion. A labeled button lets the visitor opt in or pause it.
 - The examples use invented events and local calculations. The text and initial example remain readable with scripting off.
 - Source links and contributor descriptions distinguish my role from team results.
+
+## December 2026 revision
+
+EDA Smart Classroom leads the project list. The 45 bars are the original simulated class totals. On the lesson page the circular marker, numeric readout and topic controls make the selected minute clear without relying on color. Native range and disclosure controls support keyboards and touch. Students can choose a recap or try a question directly. The demonstration has no camera, microphone, answer logging or analytics.
+
+The orbit illustration uses five responsive widths between 1260 and 5040 pixels. Both layers of the comparison have the same size rules. The GitHub cover frames the sunrise and the UAE coastline together. Typography uses the local Manrope and DM Sans outlines.
+
+The project row, classroom page and orbit comparison fit phone and desktop layouts. The 320px layout needs vertical scrolling between the chart and feedback, so the topic selection sits immediately under the chart. The native range supports Home, End and arrow keys.

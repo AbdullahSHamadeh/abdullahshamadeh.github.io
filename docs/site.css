@@ -1229,3 +1229,73 @@ footer.wrap {
     justify-self: center;
   }
 }
+
+/* EDA's preview uses the same synthetic lesson as the interactive page. */
+.featured-lesson {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(30px, 3vw, 56px);
+  padding-bottom: clamp(40px, 4.6vw, 68px);
+  margin-bottom: clamp(40px, 4.6vw, 68px);
+  border-bottom: 1px solid var(--line);
+}
+.lesson-cover {
+  display: block;
+  padding: clamp(20px, 2.7vw, 40px);
+  border-radius: 16px;
+  background: linear-gradient(160deg, #142138, var(--surface));
+  border: 1px solid #293956;
+  transition: border-color 0.2s ease-out;
+}
+.lesson-cover:is(:hover, :focus-visible) {
+  border-color: var(--sun);
+  color: var(--ink);
+}
+.cover-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 600 clamp(1.125rem, 1.55vw, 1.44rem)/1.35 var(--type);
+  letter-spacing: -0.025em;
+}
+.cover-title span {
+  font: 400 0.84rem/1.5 var(--mono);
+  color: var(--sun);
+  letter-spacing: 0;
+}
+.cover-caption {
+  margin: 6px 0 20px;
+  color: var(--body);
+  font-size: 0.94rem;
+}
+.lesson-cover img {
+  width: 100%;
+  height: auto;
+}
+.cover-labels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  margin-top: 10px;
+  font-size: 0.94rem;
+}
+.cover-labels span:nth-child(2) {
+  color: var(--sun);
+}
+@media (max-width: 880px) {
+  .featured-lesson {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .lesson-cover {
+    max-width: 610px;
+  }
+}
+@media (max-width: 420px) {
+  .cover-labels,
+  .cover-caption {
+    font-size: 0.82rem;
+  }
+}

@@ -11,7 +11,10 @@
     <link rel="canonical" href="https://abdullahshamadeh.github.io/sky.html" />
     <meta name="theme-color" content="#060911" />
     <meta property="og:title" content="Abu Dhabi from orbit | Abdullah Hamadeh" />
-    <meta property="og:image" content="https://abdullahshamadeh.github.io/images/preview.jpg" />
+    <meta
+      property="og:image"
+      content="https://abdullahshamadeh.github.io/images/abu-dhabi-preview.jpg"
+    />
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="case.css" />
     <link rel="stylesheet" href="sky.css" />
@@ -44,17 +47,33 @@
         <div class="wipe">
           <div class="layer">
             <img
-              src="images/gulf-map.webp"
-              width="1680"
-              height="900"
+              src="images/night-2520.webp"
+              srcset="
+                images/night-1260.webp 1260w,
+                images/night-1680.webp 1680w,
+                images/night-2520.webp 2520w,
+                images/night-3360.webp 3360w,
+                images/night-5040.webp 5040w
+              "
+              sizes="(max-width: 740px) 133.5vw, (max-width: 820px) 132vw, (max-width: 1200px) 121.44vw, min(115.92vw, 1656px)"
+              width="2520"
+              height="1350"
               alt="The Gulf coastline and city lights projected onto a sphere against a black sky."
             />
           </div>
           <div class="layer finished">
             <img
-              src="images/gulf-small.webp"
-              width="1680"
-              height="900"
+              src="images/gulf-2520.webp"
+              srcset="
+                images/gulf-1260.webp 1260w,
+                images/gulf-1680.webp 1680w,
+                images/gulf-2520.webp 2520w,
+                images/gulf-3360.webp 3360w,
+                images/gulf-5040.webp 5040w
+              "
+              sizes="(max-width: 740px) 133.5vw, (max-width: 820px) 132vw, (max-width: 1200px) 121.44vw, min(115.92vw, 1656px)"
+              width="2520"
+              height="1350"
               alt="The same coast with a warm sunrise, blue atmosphere, clouds and stars."
             />
           </div>
@@ -87,27 +106,30 @@
           </div>
         </figcaption>
       </figure>
+      <p class="full-size"><a href="images/gulf-5040.webp">Open the full render (5,040 × 2,700) ↗</a></p>
       <section class="explain" aria-labelledby="process">
         <h2 id="process">A fixed point on the coast</h2>
         <div>
           <p>
             Abu Dhabi had to stay in the right place as the image resized. The renderer uses its
-            coordinates, 24.45° N and 54.38° E, to orient the globe. The homepage places the time label at
-            that same point.
+            coordinates, 24.45° N and 54.38° E, to orient the globe. The homepage places the time label
+            at that same point.
           </p>
           <p>
-            For each pixel, the C++ program traces a ray toward a sphere. If it hits, the program converts
-            the point to latitude and longitude, then samples the
+            For each pixel, the C++ program traces a ray toward a sphere. If it hits, the program
+            converts the point to latitude and longitude, then samples the
             <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/"
               >2016 night-lights map from NASA Earth Observatory</a
             >. Both views use the same projection.
           </p>
           <p>
-            The finished image adds the atmosphere and sunlight near the horizon. Both images are rendered
-            ahead of time, so the browser only has to move the divider.
+            I used the 500 m version of the map to bring out roads and smaller settlements along the
+            coast. The renderer blends in less detailed versions near the horizon, where one pixel can
+            cover a much larger area. I added the clouds, atmosphere and sunlight in C++.
           </p>
           <p>
-            <a href="https://github.com/AbdullahSHamadeh/abdullahshamadeh.github.io/blob/main/art/orbit.cpp"
+            <a
+              href="https://github.com/AbdullahSHamadeh/abdullahshamadeh.github.io/blob/main/art/orbit.cpp"
               >Read the renderer on GitHub ↗</a
             >
           </p>

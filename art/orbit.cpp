@@ -1,6 +1,6 @@
-// A view over the Gulf. Input: NASA Earth Observatory Black Marble 2016, 3 km
-// RGB. The night lights use geographic coordinates. Atmospheric light and stars
-// are illustrative. clang++ -O3 -std=c++17 orbit.cpp -ljpeg -lwebp -o orbit
+// A view over the Gulf. Input: NASA Earth Observatory Black Marble 2016, 500 m,
+// tile C1 RGB. The night lights use geographic coordinates. Atmospheric light
+// and stars are illustrative. Build instructions are in art/README.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -56,8 +56,28 @@ double fbm(double x, double y) {
   }
   return a;
 }
-int tw, th;
-vector<unsigned char> tex;
+// Black Marble C1 covers 0..90 E and 0..90 N at 240 samples per degree.
+// The camera sees 26.8..67.7 E and 16.6..43.6 N. Keep a margin around it.
+constexpr int perDegree = 240, west = 24, northEdge = 46;
+struct Level {
+  int width, height;
+  vector<unsigned char> pixels;
+  Level(int w, int h) : width(w), height(h), pixels(3 * w * h) {}
+  V pixel(int x, int y) const {
+    const auto *p = &pixels[3 * (y * width + x)];
+    return {double(*p), double(p[1]), double(p[2])};
+  }
+  V at(double u, double v) const {
+    // The origin is an outer pixel edge. Sample at pixel centers.
+    double x = clamp(u - .5, 0., width - 1.001),
+           y = clamp(v - .5, 0., height - 1.001);
+    int i = int(x), j = int(y);
+    double dx = x - i, dy = y - j;
+    return (pixel(i, j) * (1 - dx) + pixel(i + 1, j) * dx) * (1 - dy) +
+           (pixel(i, j + 1) * (1 - dx) + pixel(i + 1, j + 1) * dx) * dy;
+  }
+};
+vector<Level> levels;
 bool load(const char *file) {
   FILE *f = fopen(file, "rb");
   if (!f)
@@ -68,35 +88,53 @@ bool load(const char *file) {
   jpeg_create_decompress(&c);
   jpeg_stdio_src(&c, f);
   jpeg_read_header(&c, true);
-  jpeg_start_decompress(&c);
-  tw = c.output_width;
-  th = c.output_height;
-  if (c.output_components != 3 || tw != 13500 || th != 6750) {
-    fclose(f);
+  c.out_color_space = JCS_RGB;
+  if (c.image_width != 21600 || c.image_height != 21600) {
     jpeg_destroy_decompress(&c);
+    fclose(f);
     return false;
   }
-  tex.resize(3 * tw * th);
-  while (c.output_scanline < c.output_height) {
-    unsigned char *p = &tex[3 * tw * c.output_scanline];
+  jpeg_start_decompress(&c);
+  levels.reserve(7);
+  levels.emplace_back(48 * perDegree, 32 * perDegree);
+  auto &base = levels.front();
+  vector<unsigned char> row(c.output_width * 3);
+  const int y0 = (90 - northEdge) * perDegree;
+  while (c.output_scanline < unsigned(y0 + base.height)) {
+    int y = int(c.output_scanline) - y0;
+    auto *p = row.data();
     jpeg_read_scanlines(&c, &p, 1);
+    if (y >= 0)
+      copy_n(p + west * perDegree * 3, base.width * 3,
+             base.pixels.data() + y * base.width * 3);
   }
-  jpeg_finish_decompress(&c);
+  jpeg_abort_decompress(&c);
   jpeg_destroy_decompress(&c);
   fclose(f);
+  // Progressively smaller maps filter distant lights near the horizon.
+  while (levels.size() < 7) {
+    const auto &a = levels.back();
+    auto &b = levels.emplace_back(a.width / 2, a.height / 2);
+    int stride = 3 * a.width;
+    for (int y = 0; y < b.height; y++)
+      for (int x = 0; x < b.width; x++) {
+        const auto *p = a.pixels.data() + 2 * (y * stride + 3 * x);
+        for (int k = 0; k < 3; k++)
+          b.pixels[3 * (y * b.width + x) + k] =
+              (p[k] + p[k + 3] + p[k + stride] + p[k + stride + 3] + 2) / 4;
+      }
+  }
   return true;
 }
-V read(int x, int y) {
-  auto *p = &tex[3 * (y * tw + x)];
-  return {double(*p), double(p[1]), double(p[2])};
-}
-V sample(double x, double y) {
-  x = clamp(x, 0., tw - 1.001);
-  y = clamp(y, 0., th - 1.001);
-  int i = int(x), j = int(y);
-  double u = x - i, v = y - j;
-  return (read(i, j) * (1 - u) + read(i + 1, j) * u) * (1 - v) +
-         (read(i, j + 1) * (1 - u) + read(i + 1, j + 1) * u) * v;
+V sample(double u, double v, double lod) {
+  lod = clamp(lod, 0., double(levels.size() - 1));
+  int l = int(lod);
+  double f = lod - l;
+  double x = u / (1 << l), y = v / (1 << l);
+  V a = levels[l].at(x, y);
+  if (f == 0)
+    return a;
+  return a * (1 - f) + levels[l + 1].at(.5 * x, .5 * y) * f;
 }
 constexpr double cx = 1640, cy = 1510, radius = 1320;
 constexpr double pinX = 1270, pinY = 578, sunX = 1090;
@@ -116,7 +154,9 @@ const double roll = -.19;
 const V north = north0 * cos(roll) + east0 * sin(roll),
         east = north.cross(anchor);
 // Project the same source pixels in both versions of the comparison.
-struct UV { double u, v; };
+struct UV {
+  double u, v;
+};
 UV textureUV(double x, double y) {
   V n = surface((x - cx) / radius, (cy - y) / radius);
   double lat = 24.4539 * rad;
@@ -124,48 +164,72 @@ UV textureUV(double x, double y) {
                                                 n.dot(north) * sin(lat)) /
                              rad;
   double phi = asin(n.dot(north) * cos(lat) + n.dot(anchor) * sin(lat)) / rad;
-  double u = tw * (.5 + lon / 360.), v = th * (.5 - phi / 180.);
-  return {u, v};
+  return {(lon - west) * perDegree, (northEdge - phi) * perDegree};
 }
-V planet(double x, double y, double d, double dd) {
+// Estimate the area of the map covered by a pixel using the spherical
+// projection.
+double level(double depth, int scale) {
+  double q = clamp(1. - depth / radius, 0., .9999999);
+  double f = sqrt(camera * camera - 1);
+  double a = atan(q / f);
+  double k = asin(camera * sin(a)) - a;
+  double radial = (camera * cos(a) / sqrt(1 - sq(camera * sin(a))) - 1) * f /
+                  (sq(f) + sq(q));
+  double tangent = q > 1e-6 ? sin(k) / q : radial;
+  return max(0.,
+             log2(sqrt(radial * tangent) * perDegree / (rad * radius * scale)) -
+                 .32);
+}
+V planet(double x, double y, double d, double dd, int scale) {
   auto [u, v] = textureUV(x, y);
-  V land = sample(u, v);
-  double lights = pow(sat((land.r - 31) / 208.), .86);
-  double haze = 0;
-  for (int i = 0; i < 12; i++) {
-    double a = 2.4 * i, r = .9 + i * .78;
-    haze += sat((sample(u + cos(a) * r, v + sin(a) * r).r - 42) / 203.);
-  }
-  haze /= 12;
+  double lod = level(d, scale);
+  V land = sample(u, v, lod);
+  // The red channel clips first. The other channels retain detail in cities.
+  double light = land.dot({.50, .33, .17});
+  double nearby = sample(u, v, max(2.8, lod)).dot({.50, .33, .17});
+  double lights = pow(sat((light - 31) / 224.), .95) *
+                  (1. - .245 * sat((nearby - 85) / 170.));
+  lights += .13 * sat((light - nearby) / 90.);
+  double haze = sat((sample(u, v, max(4., lod)).r - 42) / 213.);
   double relief = sat((land.r - 7) / 30.);
-  double cloud = fbm(u * .009, v * .011);
-  double wisps = fbm(u * .02 + 4 * cloud, v * .04 + 1.7 * cloud);
-  double clouds = step(.38, .89, cloud * .5 + wisps * .5);
+  // Keep the illustration anchored to geographic coordinates.
+  double a = (180. + west + u / perDegree) * 37.5,
+         b = (90. - northEdge + v / perDegree) * 37.5;
+  double cloud = fbm(a * .009, b * .011);
+  double wisps = fbm(a * .02 + 4 * cloud, b * .04 + 1.7 * cloud);
+  double streaks = fbm(a * .063 + wisps * 5,
+                       b * .184 + cloud * 12 + 2.5 * sin(a * .047 + wisps * 4));
+  double clouds = step(.48, .79, .44 * cloud + .35 * wisps + .21 * streaks);
+  double edge = step(.51, .78, streaks) * clouds;
   double blue = exp(-d / 145.);
-  double brightness = .37 + .55 * gauss(dd / 650.);
+  double brightness = .44 + .51 * gauss(dd / 650.);
   V ground = V{3, 7, 16} + V{8, 16, 34} * relief +
              V{3, 8, 19} * sat((land.b - 18) / 43.);
-  ground = ground + V{22, 42, 85} * (clouds * (.52 + 1.6 * blue));
-  V city = V{285, 159, 48} * lights + V{28, 55, 82} * lights * lights +
-           V{122, 48, 9} * haze;
-  return ground * brightness + city * (.93 - .6 * blue) * (1 - clouds * .26) +
-         V{21, 63, 170} * blue * (.36 + brightness);
+  ground = ground + V{23, 45, 85} * (clouds * (.58 + 1.4 * blue)) +
+           V{62, 78, 92} * (edge * (.45 + 1.26 * blue));
+  V city = V{281, 150, 42} * lights + V{16, 81, 102} * lights * lights +
+           V{36, 15, 4} * haze;
+  return ground * brightness + city * (.97 - .64 * blue) * (1 - clouds * .22) +
+         V{17, 52, 151} * blue * (.36 + brightness);
 }
-V sky(double x, double y) {
+V sky(double x, double y, int scale) {
   double d = hypot(x - cx, y - cy) - radius;
   double dx = x - sunX, dy = y - sunY, dd = hypot(dx, dy);
   double gas = fbm(x * .004, y * .006);
   double nebula = pow(sat(fbm(x * .006 + gas * 3, y * .009 + gas * 4)), 2.) *
                   gauss((y - 858 + .51 * x) / 185.);
   V c = V{5, 8, 17} + V{8, 16, 46} * (gas * gauss(dd / 800.)) +
-        V{37, 39, 98} * nebula;
+        V{37, 39, 98} * nebula +
+        V{17, 12, 26} *
+            (step(.45, .83, fbm(.024 * x + gas * 4, .034 * y + gas * 4)) *
+             nebula);
   if (d < 0)
-    c = planet(x, y, -d, dd);
+    c = planet(x, y, -d, dd, scale);
   double h = abs(d);
   double intensity = (.38 + .67 * gauss(dd / 545.));
   c = c + V{40, 85, 199} * (intensity * exp(-h / (d < 0 ? 28. : 46.))) +
       V{76, 157, 245} * (intensity * exp(-h / 7.));
-  c = c + V{156, 201, 251} * (intensity * exp(-h / 1.75));
+  c = c + V{156, 201, 251} * (intensity * exp(-h / 1.28));
   if (d >= 0)
     c = c + V{30, 38, 119} * exp(-h / 163.) * intensity;
   c.b *= 1. - .79 * gauss(dd / 190.) * exp(-h / 85.);
@@ -173,15 +237,15 @@ V sky(double x, double y) {
   c = c + V{129, 29, 42} * (gauss(dd / 268.) * exp(-h / 92.)) +
       V{224, 95, 8} * (gauss(dd / 128.) * exp(-h / 36.));
   c = c + V{285, 150, 16} * (gauss(dd / 63.) * exp(-h / 10.)) +
-      V{375, 250, 243} * gauss(dd / 21.);
+      V{375, 250, 243} * gauss(dd / 14.);
   c = c + V{255, 113, 9} * exp(-dd / 32.) +
-      V{136, 64, 12} * (exp(-abs(dx) / 132.) * gauss(dy / 1.1));
+      V{136, 64, 12} * (exp(-abs(dx) / 132.) * gauss(dy / .68));
   return c;
 }
 V color(V c, double x, double y) {
   double weight = .12 + .88 * step(170, 970, x);
   c = V{5, 8, 17} * (1 - weight) + c * weight;
-  double grain = (hash(x * 10, y * 10) - .5) * 2.3;
+  double grain = (hash(x * 10, y * 10) - .5) * 1.4;
   return c + V{1, 1, 1} * grain;
 }
 unsigned char encode(double v) {
@@ -192,10 +256,15 @@ int main(int argc, char **argv) {
   const bool mapOnly = argc == 5 && string_view(argv[4]) == "--map";
   if ((argc != 4 && !mapOnly) || !load(argv[1])) {
     fprintf(stderr,
-            "Usage: orbit BlackMarble_2016_3km.jpg scale output.webp [--map]\n");
+            "Usage: orbit BlackMarble_2016_C1.jpg scale output.webp [--map]\n");
     return 1;
   }
-  int s = clamp(atoi(argv[2]), 1, 3), w = 1680 * s, h = 900 * s;
+  const int s = atoi(argv[2]);
+  if (s < 1 || s > 4) {
+    fprintf(stderr, "Choose a scale between 1 and 4.\n");
+    return 1;
+  }
+  const int w = 1680 * s, h = 900 * s;
   vector<unsigned char> out(3 * w * h);
   vector<thread> workers;
   for (int k = 0; k < 8; k++)
@@ -207,14 +276,14 @@ int main(int argc, char **argv) {
           if (mapOnly) {
             if (hypot(x - cx, y - cy) < radius) {
               auto [u, v] = textureUV(x, y);
-              auto rgb = sample(u, v);
+              auto rgb = sample(u, v, level(radius - hypot(x - cx, y - cy), s));
               b[0] = lround(rgb.r);
               b[1] = lround(rgb.g);
               b[2] = lround(rgb.b);
             }
             continue;
           }
-          V p = color(sky(x, y), x, y);
+          V p = color(sky(x, y, s), x, y);
           b[0] = encode(p.r);
           b[1] = encode(p.g);
           b[2] = encode(p.b);
@@ -228,8 +297,8 @@ int main(int argc, char **argv) {
     double x = rand01() * 1680, y = rand01() * 900;
     if (hypot(x - cx, y - cy) < radius + 8)
       continue;
-    double f = pow(rand01(), 6), size = .22 + .49 * f,
-           mag = (29 + 180 * f) * (.28 + .72 * step(60, 1050, x));
+    double f = pow(rand01(), 6), size = .24 + .44 * f,
+           mag = (37 + 199 * f) * (.28 + .72 * step(60, 1050, x));
     bool bright = z % 87 == 1;
     double hue = rand01();
     V star = V{.68 + .32 * hue, .81 + .16 * hue, 1 - .20 * hue};
@@ -249,12 +318,16 @@ int main(int argc, char **argv) {
       }
   }
   uint8_t *data = nullptr;
-  size_t len = WebPEncodeRGB(out.data(), w, h, w * 3, s == 1 ? 94 : 91, &data);
-  FILE *dest = fopen(argv[3], "wb");
-  if (!dest || !len)
+  size_t len = WebPEncodeLosslessRGB(out.data(), w, h, w * 3, &data);
+  if (!len)
     return 2;
+  FILE *dest = fopen(argv[3], "wb");
+  if (!dest) {
+    WebPFree(data);
+    return 2;
+  }
   auto written = fwrite(data, 1, len, dest);
-  fclose(dest);
+  const bool closed = fclose(dest) == 0;
   WebPFree(data);
-  return written == len ? 0 : 3;
+  return closed && written == len ? 0 : 3;
 }

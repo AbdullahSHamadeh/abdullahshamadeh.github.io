@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EDA Smart Classroom | Abdullah Hamadeh</title>
+    <meta
+      name="description"
+      content="Explore a simulated lesson from EDA Smart Classroom, try a practice question and read why I’d rethink the use of cameras."
+    />
+    <link rel="canonical" href="https://abdullahshamadeh.github.io/eda.html" />
+    <meta name="theme-color" content="#060911" />
+    <meta property="og:title" content="EDA Smart Classroom | Abdullah Hamadeh" />
+    <meta
+      property="og:description"
+      content="A 45-minute simulated lesson, a private way to catch up and a question about classroom cameras."
+    />
+    <meta
+      property="og:image"
+      content="https://abdullahshamadeh.github.io/images/abu-dhabi-preview.jpg"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="case.css" />
+    <link rel="stylesheet" href="eda.css" />
+    <link rel="icon" href="images/mark.svg" type="image/svg+xml" />
+    <script type="module" src="eda.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#lesson">Skip to the simulated lesson</a>
+    <header class="case-head wrap">
+      <a class="brand" href="./" aria-label="Abdullah Hamadeh, home"
+        ><img src="images/mark.svg" width="56" height="35" alt=""
+      /></a>
+      <nav aria-label="Projects">
+        <a href="./#projects">All projects</a>
+        <a
+          href="https://github.com/AbdullahSHamadeh/ai-engineering-portfolio/blob/main/projects/research-and-leadership.md#eda-smart-classroom"
+          >Project notes ↗</a
+        >
+      </nav>
+    </header>
+    <main class="wrap study">
+      <div class="opening">
+        <div class="byline">Startup concept <i></i> Team lead <i></i> 2025</div>
+        <h1>EDA Smart Classroom</h1>
+        <p>
+          When a teacher asks if everyone understands, a quiet room can mean several things. We wanted to
+          give students a way to revisit a missed step without having to raise a hand.
+        </p>
+      </div>
+      <section id="lesson" aria-labelledby="lesson-title">
+        <div class="lesson-intro">
+          <h2 id="lesson-title">A simulated calculus class</h2>
+          <p>
+            Each bar shows how many of the ten fictional students the simulation marked as on task that
+            minute. The chart can’t tell us who understood the lesson.
+          </p>
+        </div>
+        <div class="console" hidden>
+          <div class="timeline">
+            <div class="readout">
+              <div><span id="topic">Derivatives</span> <span id="time">18:00</span></div>
+              <div><strong id="count">5</strong> of 10 on task</div>
+            </div>
+            <div class="plot-area">
+              <div class="scale" aria-hidden="true"><span>10</span><span>5</span><span>0</span></div>
+              <div id="plot">
+                <div id="columns" aria-hidden="true"></div>
+                <input
+                  id="minute"
+                  type="range"
+                  min="0"
+                  max="44"
+                  value="18"
+                  step="1"
+                  aria-label="Minute of the simulated lesson"
+                  aria-describedby="guide"
+                />
+              </div>
+            </div>
+            <div id="topics" role="group" aria-label="Jump to a topic">
+              <button type="button">Limits</button>
+              <button type="button" aria-pressed="true">Derivatives</button>
+              <button type="button">Proofs</button>
+            </div>
+            <p id="guide">Select a topic or move along the chart to explore all 45 minutes.</p>
+          </div>
+          <div class="try">
+            <div class="byline">Teacher suggestion</div>
+            <p id="prompt"></p>
+            <hr />
+            <div class="byline">Private practice</div>
+            <details id="recap">
+              <summary>Review a worked example</summary>
+              <p id="example"></p>
+            </details>
+            <h3 id="question"></h3>
+            <div class="answers" role="group" aria-labelledby="question"></div>
+            <p role="status" id="feedback"></p>
+          </div>
+        </div>
+        <noscript
+          ><p>
+            At 18 minutes, the simulation marked five of ten students as on task. A teacher might pause
+            to ask for the slope of f(x) = x² at x = 3.
+          </p>
+          <details>
+            <summary>See the answer</summary>
+            <p>The derivative is 2x, so the slope is 6.</p>
+          </details></noscript
+        >
+      </section>
+      <section class="explain">
+        <h2>What we built</h2>
+        <div>
+          <p>
+            I led our entrepreneurship team and presented EDA, the Engagement &amp; Diagnostic Assistant.
+            Our startup pitch proposed using AI to analyze classroom video and audio for changes in
+            participation. A teacher could decide when to pause, and students could ask for a recap
+            through their learning platform.
+          </p>
+          <p>
+            We demonstrated a Python dashboard with simulated classroom activity. Simple rules suggested
+            activities such as a short quiz or a discussion in pairs. I also compared competing products
+            and worked on pricing and market estimates for schools in the Gulf.
+          </p>
+          <p>
+            This web version uses class totals from the original simulation. I added worked examples and
+            practice questions for each topic. Your answers stay in the browser and clear when you
+            reload.
+          </p>
+        </div>
+      </section>
+      <section class="explain">
+        <h2>What I’d change</h2>
+        <div>
+          <p>
+            A student looking down could be taking notes. Someone looking straight at the board could be
+            lost. I wouldn’t use a camera to decide who needs help.
+          </p>
+          <p>
+            I’d start with an optional, anonymous “please repeat that” button. I’d show the teacher a
+            topic only after several students asked for help, without listing their names. Each student
+            could review a worked example privately, without an attention score going into their record.
+          </p>
+          <p>I’d test whether students could solve a similar problem on their own after the recap.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div class="foot-main">
+        <a class="text-link" href="./#classroom">← Back to projects</a>
+        <a
+          class="text-link"
+          href="https://github.com/AbdullahSHamadeh/abdullahshamadeh.github.io/blob/main/docs/lesson.mjs"
+          >View the simulated data ↗</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>

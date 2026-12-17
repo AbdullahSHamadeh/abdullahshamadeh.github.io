@@ -143,3 +143,12 @@
 .wipe:has(input[hidden]) .separator span {
   display: none;
 }
+.full-size {
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+.full-size a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
