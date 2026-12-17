@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EventFlow | Abdullah Hamadeh</title>
+    <meta
+      name="description"
+      content="Reorder four machine events to see why frequency alone can miss a poor simulation. Explore my part in our EventFlow team project."
+    />
+    <link rel="canonical" href="https://abdullahshamadeh.github.io/eventflow.html" />
+    <meta name="theme-color" content="#060911" />
+    <meta property="og:title" content="EventFlow | Abdullah Hamadeh" />
+    <meta
+      property="og:description"
+      content="An interactive experiment with the order of machine events."
+    />
+    <meta property="og:image" content="https://abdullahshamadeh.github.io/images/preview.jpg" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="case.css" />
+    <link rel="icon" href="images/mark.svg" type="image/svg+xml" />
+    <script type="module" src="eventflow.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#experiment">Skip to the example</a>
+    <header class="case-head wrap">
+      <a class="brand" href="./" aria-label="Abdullah Hamadeh, home"
+        ><img src="images/mark.svg" alt="" width="56" height="35"
+      /></a>
+      <nav aria-label="Projects">
+        <a href="./#projects">All projects</a
+        ><a
+          href="https://github.com/AbdullahSHamadeh/ai-engineering-portfolio/blob/main/projects/ai-and-data.md#eventflow-temporal-event-prediction"
+          >Project notes ↗</a
+        >
+      </nav>
+    </header>
+    <main class="wrap study">
+      <div class="opening">
+        <div class="byline">EventFlow <i></i> Deep learning team project</div>
+        <h1>Does the order matter?</h1>
+        <p>
+          Imagine a machine that alternates between a recovery and a warning. A simulation can get the
+          number of warnings exactly right and still miss the pattern.
+        </p>
+      </div>
+      <section class="interactive" id="experiment" aria-labelledby="experiment-title">
+        <div>
+          <h2 id="experiment-title">Try a different order</h2>
+          <p>
+            These two examples each have two recoveries (R) and two warnings (W). Read the events left to
+            right. Look at which event follows each recovery.
+          </p>
+          <div class="chooser" hidden>
+            <button class="button" id="change" type="button">
+              Change the order <span aria-hidden="true">↻</span>
+            </button>
+            <button class="reset" type="button">Reset</button>
+          </div>
+          <p class="detail">The example uses invented sequences. Our team’s results appear below.</p>
+        </div>
+        <div class="compare" role="group" aria-label="Sequence comparison">
+          <div class="example">
+            <h3>Reference sequence</h3>
+            <div class="events">
+              <span>R</span><span class="w">W</span><span>R</span><span class="w">W</span>
+            </div>
+            <p>Pairs <strong>RW, WR, RW</strong></p>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="example">
+              <h3>Simulated sequence <small id="number"></small></h3>
+              <div class="events" id="sequence">
+                <span>R</span><span>R</span><span class="w">W</span><span class="w">W</span>
+              </div>
+              <p>Pairs <strong id="pairs">RR, RW, WW</strong></p>
+            </div>
+            <p class="insight" id="insight">
+              The reference switches event type three times. The simulation switches just once.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="explain" aria-labelledby="methods">
+        <h2 id="methods">The experiment</h2>
+        <div>
+          <p>
+            I set up our team repository and presented the work on simulation and evaluation. We started
+            with 63 recorded events for each of 1,300 held-out machines. We generated ten possible futures
+            of 20 events each for every machine.
+          </p>
+          <p>
+            Our next-event predictor used sensor readings. Once we generated an event, we had no new
+            sensor reading to go with it. We trained a separate Transformer on event IDs so it could use
+            its own previous samples to keep going.
+          </p>
+          <p>
+            We compared the frequencies of consecutive pairs in the generated sequences with those in the
+            recorded ones. A Jensen-Shannon divergence of zero means those two distributions match
+            exactly.
+          </p>
+          <figure class="chart compare-chart">
+            <figcaption>Event pair divergence <span>Lower is better</span></figcaption>
+            <div class="bar model" style="--length: 33.16%">
+              <span>Transformer</span><strong>0.00142</strong>
+            </div>
+            <div class="bar" style="--length: 89.48%"><span>GRU</span><strong>0.00384</strong></div>
+            <div class="bar" style="--length: 100%"><span>Markov</span><strong>0.00430</strong></div>
+          </figure>
+          <p>
+            The Transformer came closest on adjacent pairs. We also checked consecutive triples, variation
+            across samples, and exact matches with training sequences. We only tested 20 events ahead, so
+            we can’t draw conclusions about longer simulations.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div class="foot-main">
+        <a class="text-link" href="./#eventflow">← Back to projects</a
+        ><a
+          class="text-link"
+          href="https://github.com/AbdullahSHamadeh/abdullahshamadeh.github.io/blob/main/docs/eventflow.mjs"
+          >Example code ↗</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>
