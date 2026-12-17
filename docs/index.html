@@ -29,6 +29,7 @@
     <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="site.css" />
     <script defer src="site.js"></script>
+    <script type="module" src="receipt.mjs"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -257,6 +258,42 @@
                 class="text-link"
                 href="https://github.com/AbdullahSHamadeh/ai-engineering-portfolio/blob/main/projects/software.md#student-co-op-discovery-platform"
                 >See my contributions <svg aria-hidden="true"><use href="#ne" /></svg
+              ></a>
+            </div>
+          </details>
+          <details id="receipts">
+            <summary><span>Receipt Reader</span><span>Python · Data validation</span></summary>
+            <div>
+              <p>
+                I built a command-line tool that reads a receipt image and extracts the date, vendor, amount
+                and category. A missing digit can change the total by a lot. Try the parser on these
+                fictional examples.
+              </p>
+              <figure class="receipt-demo">
+                <section class="paper-slip" aria-label="Fictional receipt">
+                  <h3>Sample Cafe</h3>
+                  <span>02 OCT 2026</span>
+                  <p><span>Total</span><strong id="raw-amount">AED 28.50</strong></p>
+                </section>
+                <figcaption>
+                  <label hidden id="choose-total"
+                    >Sample total
+                    <select id="receipt-example">
+                      <option value="AED 28.50">Clear amount</option>
+                      <option value="1?5.00">Faded digit</option>
+                      <option value="0.00">Zero amount</option>
+                    </select>
+                  </label>
+                  <output for="receipt-example">
+                    <code id="normalized">"amount": 28.5</code>
+                    <span id="why-amount"
+                      >The parser removes the currency prefix and keeps the number.</span
+                    >
+                  </output>
+                </figcaption>
+              </figure>
+              <a class="text-link" href="https://github.com/AbdullahSHamadeh/A1220-lab1-AbdullahHamadeh"
+                >Run the Python example <svg aria-hidden="true"><use href="#ne" /></svg
               ></a>
             </div>
           </details>
