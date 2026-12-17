@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Abu Dhabi from orbit | Abdullah Hamadeh</title>
+    <meta
+      name="description"
+      content="Compare the lights of the Gulf in NASA’s Black Marble map with a C++ rendering of the sunrise over Abu Dhabi. See how a flat map becomes a curved horizon."
+    />
+    <link rel="canonical" href="https://abdullahshamadeh.github.io/sky.html" />
+    <meta name="theme-color" content="#060911" />
+    <meta property="og:title" content="Abu Dhabi from orbit | Abdullah Hamadeh" />
+    <meta property="og:image" content="https://abdullahshamadeh.github.io/images/preview.jpg" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="case.css" />
+    <link rel="stylesheet" href="sky.css" />
+    <link rel="icon" href="images/mark.svg" type="image/svg+xml" />
+    <script defer src="sky.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#comparison">Skip to the comparison</a>
+    <header class="wrap case-head">
+      <a class="brand" href="./" aria-label="Abdullah Hamadeh, home"
+        ><img src="images/mark.svg" alt="" width="56" height="35"
+      /></a>
+      <nav aria-label="Projects">
+        <a href="./#projects">All projects</a>
+        <a href="https://github.com/AbdullahSHamadeh/abdullahshamadeh.github.io/tree/main/art"
+          >Source code ↗</a
+        >
+      </nav>
+    </header>
+    <main class="study wrap">
+      <div class="opening">
+        <div class="byline">Graphics <i></i> C++</div>
+        <h1>Abu Dhabi from orbit</h1>
+        <p>
+          I wanted my homepage to show the city where I study. The lights along the Gulf come from NASA’s
+          Black Marble map. The sunrise is an illustration.
+        </p>
+      </div>
+      <figure id="comparison" aria-label="Compare the two views of the Gulf">
+        <div class="wipe">
+          <div class="layer">
+            <img
+              src="images/gulf-map.webp"
+              width="1680"
+              height="900"
+              alt="The Gulf coastline and city lights projected onto a sphere against a black sky."
+            />
+          </div>
+          <div class="layer finished">
+            <img
+              src="images/gulf-small.webp"
+              width="1680"
+              height="900"
+              alt="The same coast with a warm sunrise, blue atmosphere, clouds and stars."
+            />
+          </div>
+          <div class="separator" aria-hidden="true">
+            <span
+              ><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6" /></svg
+            ></span>
+          </div>
+          <input
+            hidden
+            type="range"
+            value="54"
+            min="0"
+            max="100"
+            aria-label="Width of the night map on the left"
+            aria-describedby="hint"
+            id="slide"
+          />
+        </div>
+        <figcaption>
+          <p id="hint" hidden>Drag the divider or use the arrow keys to compare the two views.</p>
+          <noscript
+            >The left side shows the projected night map. The right side shows the finished
+            illustration.</noscript
+          >
+          <div class="presets" role="group" aria-label="Comparison presets" hidden>
+            <button type="button" data-size="100">Map only</button>
+            <button type="button" data-size="54">Split</button>
+            <button type="button" data-size="0">Final render</button>
+          </div>
+        </figcaption>
+      </figure>
+      <section class="explain" aria-labelledby="process">
+        <h2 id="process">A fixed point on the coast</h2>
+        <div>
+          <p>
+            Abu Dhabi had to stay in the right place as the image resized. The renderer uses its
+            coordinates, 24.45° N and 54.38° E, to orient the globe. The homepage places the time label at
+            that same point.
+          </p>
+          <p>
+            For each pixel, the C++ program traces a ray toward a sphere. If it hits, the program converts
+            the point to latitude and longitude, then samples the
+            <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/"
+              >2016 night-lights map from NASA Earth Observatory</a
+            >. Both views use the same projection.
+          </p>
+          <p>
+            The finished image adds the atmosphere and sunlight near the horizon. Both images are rendered
+            ahead of time, so the browser only has to move the divider.
+          </p>
+          <p>
+            <a href="https://github.com/AbdullahSHamadeh/abdullahshamadeh.github.io/blob/main/art/orbit.cpp"
+              >Read the renderer on GitHub ↗</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div class="foot-main">
+        <a href="./" class="text-link">← Back to the homepage</a>
+        <a href="eventflow.html" class="text-link">Try EventFlow →</a>
+      </div>
+    </footer>
+  </body>
+</html>

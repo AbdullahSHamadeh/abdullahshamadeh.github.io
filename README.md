@@ -4,6 +4,8 @@
 
 This is my personal site and a place to try small examples from my work at MBZUAI. The [EventFlow experiment](https://abdullahshamadeh.github.io/eventflow.html) shows how two simulations with the same event counts can behave differently.
 
+[Compare the map and the finished render](https://abdullahshamadeh.github.io/sky.html) with the slider. The lights come from satellite observations. The sunrise, clouds and star field are drawn in C++.
+
 ![The Gulf at night, rendered in C++ using NASA Earth Observatory’s Black Marble map](docs/images/gulf-small.webp)
 
 ## How the site works

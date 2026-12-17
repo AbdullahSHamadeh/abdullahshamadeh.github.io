@@ -8,6 +8,7 @@
 #include <cstdlib>
 #include <jpeglib.h>
 #include <random>
+#include <string_view>
 #include <thread>
 #include <vector>
 #include <webp/encode.h>
@@ -114,7 +115,9 @@ const V east0 = V{0, 1, 0}.cross(anchor).unit(), north0 = anchor.cross(east0);
 const double roll = -.19;
 const V north = north0 * cos(roll) + east0 * sin(roll),
         east = north.cross(anchor);
-V planet(double x, double y, double d, double dd) {
+// Project the same source pixels in both versions of the comparison.
+struct UV { double u, v; };
+UV textureUV(double x, double y) {
   V n = surface((x - cx) / radius, (cy - y) / radius);
   double lat = 24.4539 * rad;
   double lon = 54.3773 + atan2(n.dot(east), n.dot(anchor) * cos(lat) -
@@ -122,6 +125,10 @@ V planet(double x, double y, double d, double dd) {
                              rad;
   double phi = asin(n.dot(north) * cos(lat) + n.dot(anchor) * sin(lat)) / rad;
   double u = tw * (.5 + lon / 360.), v = th * (.5 - phi / 180.);
+  return {u, v};
+}
+V planet(double x, double y, double d, double dd) {
+  auto [u, v] = textureUV(x, y);
   V land = sample(u, v);
   double lights = pow(sat((land.r - 31) / 208.), .86);
   double haze = 0;
@@ -182,9 +189,10 @@ unsigned char encode(double v) {
 }
 } // namespace
 int main(int argc, char **argv) {
-  if (argc != 4 || !load(argv[1])) {
+  const bool mapOnly = argc == 5 && string_view(argv[4]) == "--map";
+  if ((argc != 4 && !mapOnly) || !load(argv[1])) {
     fprintf(stderr,
-            "Usage: orbit BlackMarble_2016_3km.jpg scale output.webp\n");
+            "Usage: orbit BlackMarble_2016_3km.jpg scale output.webp [--map]\n");
     return 1;
   }
   int s = clamp(atoi(argv[2]), 1, 3), w = 1680 * s, h = 900 * s;
@@ -195,8 +203,18 @@ int main(int argc, char **argv) {
       for (int j = k; j < h; j += 8)
         for (int i = 0; i < w; i++) {
           double x = (i + .5) / s, y = (j + .5) / s;
-          V p = color(sky(x, y), x, y);
           auto *b = &out[(j * w + i) * 3];
+          if (mapOnly) {
+            if (hypot(x - cx, y - cy) < radius) {
+              auto [u, v] = textureUV(x, y);
+              auto rgb = sample(u, v);
+              b[0] = lround(rgb.r);
+              b[1] = lround(rgb.g);
+              b[2] = lround(rgb.b);
+            }
+            continue;
+          }
+          V p = color(sky(x, y), x, y);
           b[0] = encode(p.r);
           b[1] = encode(p.g);
           b[2] = encode(p.b);
@@ -206,7 +224,7 @@ int main(int argc, char **argv) {
     t.join();
   mt19937 g(28);
   auto rand01 = [&]() { return generate_canonical<double, 32>(g); };
-  for (int z = 0; z < 4100; z++) {
+  for (int z = 0; !mapOnly && z < 4100; z++) {
     double x = rand01() * 1680, y = rand01() * 900;
     if (hypot(x - cx, y - cy) < radius + 8)
       continue;

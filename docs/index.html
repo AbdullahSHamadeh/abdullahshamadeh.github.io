@@ -22,11 +22,30 @@
       content="Abdullah Hamadeh, AI engineering at MBZUAI. A rendered view of Abu Dhabi from orbit."
     />
     <meta property="og:url" content="https://abdullahshamadeh.github.io/" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="images/mark.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="site.css" />
     <script defer src="site.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Abdullah Hamadeh",
+        "url": "https://abdullahshamadeh.github.io/",
+        "sameAs": [
+          "https://github.com/AbdullahSHamadeh",
+          "https://www.linkedin.com/in/abdullah-hamadeh-4b2b3b37a/"
+        ],
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Mohamed bin Zayed University of Artificial Intelligence",
+          "url": "https://mbzuai.ac.ae/"
+        }
+      }
+    </script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to introduction</a>
@@ -90,8 +109,8 @@
         <div class="wrap intro">
           <h1 id="name">Abdullah<br />Hamadeh<span>.</span></h1>
           <p>
-            I study artificial intelligence at <a href="https://mbzuai.ac.ae/">MBZUAI</a> in Abu Dhabi,
-            with a focus on machine learning and data engineering.
+            I study artificial intelligence at <a href="https://mbzuai.ac.ae/">MBZUAI</a> in Abu Dhabi, with
+            a focus on machine learning and data engineering.
           </p>
           <div class="actions">
             <a class="button" href="#projects"
@@ -231,13 +250,40 @@
             <div>
               <p>
                 As product manager, I coordinated three sprints and designed the student interface. I
-                combined listings from Arbeitnow, Remote OK and Jobicy in a single search and built part
-                of the interview workflow.
+                combined listings from Arbeitnow, Remote OK and Jobicy in a single search and built part of
+                the interview workflow.
               </p>
               <a
                 class="text-link"
                 href="https://github.com/AbdullahSHamadeh/ai-engineering-portfolio/blob/main/projects/software.md#student-co-op-discovery-platform"
                 >See my contributions <svg aria-hidden="true"><use href="#ne" /></svg
+              ></a>
+            </div>
+          </details>
+          <details id="orbit">
+            <summary><span>Abu Dhabi from orbit</span><span>C++ graphics</span></summary>
+            <div>
+              <p>
+                The sky on this site starts with a map of real city lights. The renderer projects them onto
+                a sphere and adds the glow of the sun at the horizon. Move the divider to see where the map
+                ends and the illustration begins.
+              </p>
+              <a class="text-link" href="sky.html"
+                >Compare the two views <svg aria-hidden="true"><use href="#ne" /></svg
+              ></a>
+            </div>
+          </details>
+          <details id="mac-agent">
+            <summary><span>Mac Agent</span><span>Local inference · Ollama</span></summary>
+            <div>
+              <p>
+                I tried running a language model locally on a Mac. My terminal prototype streamed the
+                response as it was generated, saved past sessions and showed links to web sources.
+              </p>
+              <a
+                class="text-link"
+                href="https://github.com/AbdullahSHamadeh/ai-engineering-portfolio/blob/main/projects/software.md#other-prototypes"
+                >More prototypes <svg aria-hidden="true"><use href="#ne" /></svg
               ></a>
             </div>
           </details>
@@ -262,8 +308,8 @@
             <summary><span>EDA Smart Classroom</span><span>Entrepreneurship</span></summary>
             <div>
               <p>
-                I led our team’s demonstration of a classroom dashboard. We simulated a 45-minute lesson
-                to show how a teacher could spot a drop in engagement. I also worked on pricing and market
+                I led our team’s demonstration of a classroom dashboard. We simulated a 45-minute lesson to
+                show how a teacher could spot a drop in engagement. I also worked on pricing and market
                 sizing for schools in the Gulf.
               </p>
               <a
@@ -290,9 +336,9 @@
               ></a>
             </h3>
             <p>
-              A company records a sale in December and delivers the goods in January. I used this example
-              to examine which checks an AI agent could perform and what a junior auditor would still need
-              to verify.
+              A company records a sale in December and delivers the goods in January. I used this example to
+              examine which checks an AI agent could perform and what a junior auditor would still need to
+              verify.
             </p>
           </article>
           <article>
@@ -321,9 +367,9 @@
             Artificial Intelligence. I expect to graduate in 2029.
           </p>
           <p>
-            I’m interested in the decisions behind the data. In a booking forecast, that might mean
-            deciding when we have enough evidence to call a room unbooked. In a family app, it means
-            asking what information someone actually chose to share.
+            I’m interested in the decisions behind the data. In a booking forecast, that might mean deciding
+            when we have enough evidence to call a room unbooked. In a family app, it means asking what
+            information someone actually chose to share.
           </p>
           <p>
             In 2025, I
@@ -354,9 +400,7 @@
       <div class="colophon">
         <span>© 2026 Abdullah Hamadeh</span>
         <span
-          ><a href="https://github.com/AbdullahSHamadeh/abdullahshamadeh.github.io/tree/main/art"
-            >Orbit rendered in C++</a
-          >
+          ><a href="sky.html">How the sky was rendered in C++</a>
           with
           <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/"
             >NASA Earth Observatory night lights</a

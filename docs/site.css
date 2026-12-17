@@ -140,6 +140,9 @@ p a {
   background: var(--surface);
   transform: translateY(-200%);
 }
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
 .skip:focus {
   transform: none;
 }
